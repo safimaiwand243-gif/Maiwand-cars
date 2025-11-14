@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login</title>
+
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #ff4d4d, #8b0000);
+    font-family: Poppins, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .box {
+    width: 420px;
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 28px rgba(0,0,0,0.35);
+    text-align: center;
+    animation: pop 0.5s ease-out;
+  }
+
+  h2 {
+    margin-top: 0;
+    color: #cc0000;
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  input {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid #bbb;
+    font-size: 16px;
+    transition: 0.3s;
+  }
+
+  input:focus {
+    border-color: #cc0000;
+    box-shadow: 0 0 5px rgba(204,0,0,0.4);
+    outline: none;
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 18px;
+    border-radius: 10px;
+    border: none;
+    background: #ff0000;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #cc0000;
+    transform: translateY(-2px);
+  }
+
+  #msg {
+    background: #fff3cd;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 10px;
+    display: none;
+    font-size: 15px;
+  }
+
+  /* Records box */
+  #recordsBox {
+    background:#f8f8f8;
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    text-align:left;
+    display:none;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Login</h2>
+  <input id="u" placeholder="Username" />
+  <input id="p" type="password" placeholder="Password" />
+  <button onclick="login()">Login</button>
+  <button onclick="clearRecords()">Delete All Records</button>
+  
+  <div id="msg"></div>
+
+  <!-- ⭐ Records Section -->
+  <div id="recordsBox"></div>
+</div>
+
+<script>
+/* Save login record */
+function login(){
+  let user = document.getElementById('u').value;
+  let pass = document.getElementById('p').value;
+
+  if(user && pass){
+    let record = { username:user, time:new Date().toLocaleString() };
+
+    let all = JSON.parse(localStorage.getItem('loginRecords')) || [];
+    all.push(record);
+    localStorage.setItem('loginRecords', JSON.stringify(all));
+
+    document.getElementById('msg').innerHTML = 
+      `Login saved: ${record.username} at ${record.time}`;
+    document.getElementById('msg').style.display = 'block';
+
+    showRecords();
+  }
+}
+
+/* Show saved records */
+function showRecords(){
+  let all = JSON.parse(localStorage.getItem('loginRecords')) || [];
+  let box = document.getElementById('recordsBox');
+
+  if(all.length === 0){
+    box.style.display = "none";
+    return;
+  }
+
+  let html = "<h3>Saved Records:</h3>";
+  html += "<ul style='padding-left:18px; line-height:1.7;'>";
+
+  all.forEach(r => {
+    html += `<li><b>${r.username}</b> — <small>${r.time}</small></li>`;
+  });
+
+  html += "</ul>";
+
+  box.innerHTML = html;
+  box.style.display = "block";
+}
+
+/* Delete all records */
+function clearRecords(){
+  let all = JSON.parse(localStorage.getItem('loginRecords')) || [];
+
+  if(all.length === 0){
+    document.getElementById('msg').innerHTML = "No records to delete.";
+    document.getElementById('msg').style.display = "block";
+    return;
+  }
+
+  localStorage.removeItem('loginRecords');
+
+  document.getElementById('msg').innerHTML = "All records deleted.";
+  document.getElementById('msg').style.display = "block";
+
+  document.getElementById('recordsBox').style.display = "none";
+}
+
+/* Load saved records on page open */
+showRecords();
+</script>
+
+</body>
+</html>

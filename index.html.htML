@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maiwand Safi Motors | Login + Website</title>
+
+<style>
+/* ---------------- LOGIN PAGE STYLE (UNCHANGED) ---------------- */
+#loginPage {
+  margin: 0;
+  background: linear-gradient(135deg, #ff4d4d, #8b0000);
+  font-family: Poppins, sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.box {
+  width: 420px;
+  background: white;
+  padding: 45px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 28px rgba(0,0,0,0.35);
+  text-align: center;
+  animation: pop 0.5s ease-out;
+}
+
+h2 {
+  margin-top: 0;
+  color: #cc0000;
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #bbb;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #cc0000;
+  box-shadow: 0 0 5px rgba(204,0,0,0.4);
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 18px;
+  border-radius: 10px;
+  border: none;
+  background: #ff0000;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+}
+
+#msg {
+  background: #fff3cd;
+  padding: 14px;
+  margin-top: 20px;
+  border-radius: 10px;
+  display: none;
+  font-size: 15px;
+}
+
+#recordsBox {
+  background:#f8f8f8;
+  margin-top:20px;
+  padding:15px;
+  border-radius:10px;
+  text-align:left;
+  display:none;
+}
+
+/* ---------------- WEBSITE STYLE (UNCHANGED) ---------------- */
+#website {
+  display: none; /* Hidden until login */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f4f4f4;
+  color: #222;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Header */
+header {
+  background: linear-gradient(90deg, #000000, #a70000);
+  color: white;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-size: 28px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #ffd000;
+}
+
+/* Hero */
+.hero {
+  background: url('images/hero.jpg') center/cover no-repeat;
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-shadow: 3px 3px 12px rgba(0,0,0,0.7);
+  text-align: center;
+}
+
+.hero h2 {
+  font-size: 50px;
+  margin-bottom: 20px;
+  background-color: rgba(0,0,0,0.4);
+  padding: 15px 30px;
+  border-radius: 10px;
+}
+
+.hero p {
+  font-size: 20px;
+  background: rgba(0,0,0,0.4);
+  padding: 10px 25px;
+  border-radius: 10px;
+}
+
+/* Cars */
+.cars {
+  padding: 60px 80px;
+  text-align: center;
+}
+
+.cars h2 {
+  font-size: 36px;
+  color: #a70000;
+  margin-bottom: 40px;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.car {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.car:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.car img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.car-info {
+  padding: 20px;
+  text-align: left;
+}
+
+.car-info h3 {
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.car-info p {
+  font-size: 14px;
+  margin: 5px 0;
+  color: #555;
+}
+
+.price {
+  font-size: 18px;
+  color: #c70000;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* About */
+.about {
+  padding: 80px 100px;
+  background: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+
+.about img {
+  width: 400px;
+  border-radius: 15px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  color: #a70000;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+.about-text p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Contact */
+.contact {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 70px 40px;
+}
+
+.contact h2 {
+  color: #ffb700;
+  font-size: 34px;
+  margin-bottom: 30px;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+footer {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 14px;
+  border-top: 2px solid #ff0000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------------- LOGIN PAGE ---------------- -->
+<div id="loginPage">
+  <div class="box">
+    <h2>Login</h2>
+    <input id="u" placeholder="Username" />
+    <input id="p" type="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <button onclick="clearRecords()">Delete All Records</button>
+
+    <div id="msg"></div>
+    <div id="recordsBox"></div>
+  </div>
+</div>
+
+<!-- ---------------- WEBSITE PAGE ---------------- -->
+<div id="website">
+
+<header>
+  <h1>Maiwand Safi Motors</h1>
+  <nav>
+    <a href="#cars">Cars</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Drive the Future with Toyota 2025</h2>
+  <p>Explore the latest models, only at Maiwand Safi Motors</p>
+</section>
+
+<section class="cars" id="cars">
+  <h2>Available Toyota Models</h2>
+  <div class="car-grid">
+
+    <div class="car">
+      <img src="Camry.jpg">
+      <div class="car-info">
+        <h3>Toyota Camry 2025</h3>
+        <p>Engine: 2.5L Hybrid</p>
+        <p>Transmission: Automatic</p>
+        <p class="price">$32,400</p>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="ToyotaCorolla.jpg">
+      <div class="car-info">
+        <h3>Toyota Corolla 2025</h3>
+        <p>Engine: 1.8L Petrol</p>
+        <p>Transmission: CVT</p>
+        <p class="price">$25,200</p>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="rav4.jpg">
+      <div class="car-info">
+        <h3>Toyota RAV4 2025</h3>
+        <p>Engine: 2.5L Hybrid AWD</p>
+        <p>Transmission: Automatic</p>
+        <p class="price">$38,800</p>
+      </div>
+    </div>
+
+    <div class="car">
+      <img src="Lc.jpg">
+      <div class="car-info">
+        <h3>Toyota Land Cruiser 2025</h3>
+        <p>Engine: 3.5L Twin Turbo</p>
+        <p>Transmission: 10-Speed Auto</p>
+        <p class="price">$89,900</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <img src="ToyotaCorolla.jpg">
+  <div class="about-text">
+    <h2>About Maiwand Safi Motors</h2>
+    <p>
+      At Maiwand Safi Motors, we bring you the latest Toyota models with unmatched quality, performance, and reliability.
+    </p>
+    <p>
+      We offer flexible financing options, after-sales service, and expert advice.
+    </p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  © 2025 Maiwand Safi Motors | Designed by Maiwand Safi
+</footer>
+
+</div>
+
+<script>
+/* ---------------- LOGIN SYSTEM FUNCTIONS ---------------- */
+
+function login(){
+  let user = document.getElementById('u').value;
+  let pass = document.getElementById('p').value;
+
+  if(user && pass){
+    let record = { username:user, time:new Date().toLocaleString() };
+    let all = JSON.parse(localStorage.getItem('loginRecords')) || [];
+    all.push(record);
+    localStorage.setItem('loginRecords', JSON.stringify(all));
+
+    document.getElementById('msg').innerHTML =
+      `Login saved: ${record.username} at ${record.time}`;
+    document.getElementById('msg').style.display = 'block';
+
+    showRecords();
+
+    // Show website
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("website").style.display = "block";
+  }
+}
+
+function showRecords(){
+  let all = JSON.parse(localStorage.getItem('loginRecords')) || [];
+  let box = document.getElementById('recordsBox');
+
+  if(all.length === 0){
+    box.style.display = "none";
+    return;
+  }
+
+  let html = "<h3>Saved Records:</h3><ul>";
+
+  all.forEach(r => {
+    html += `<li><b>${r.username}</b> — <small>${r.time}</small></li>`;
+  });
+
+  html += "</ul>";
+  box.innerHTML = html;
+  box.style.display = "block";
+}
+
+function clearRecords(){
+  let all = JSON.parse(localStorage.getItem('loginRecords')) || [];
+
+  if(all.length === 0){
+    document.getElementById('msg').innerHTML = "No records to delete.";
+    document.getElementById('msg').style.display = "block";
+    return;
+  }
+
+  localStorage.removeItem('loginRecords');
+  document.getElementById('msg').innerHTML = "All records deleted.";
+  document.getElementById('msg').style.display = "block";
+  document.getElementById('recordsBox').style.display = "none";
+}
+
+showRecords();
+</script>
+
+</body>
+</html>
